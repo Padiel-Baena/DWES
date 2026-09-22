@@ -1,0 +1,22 @@
+# 1. Ignorar todo por defecto en la raíz
+/*
+!/tema*
+!.gitignore
+!README.md
+
+# 2. Permitir la navegación dentro de cada carpeta tema
+/tema*/*
+
+# 3. Ignorar todo el contenido de los proyectos por defecto
+/tema*/*/*
+
+# 4. Excepciones: Incluir solo src, pom.xml y .properties
+!/tema*/*/src/
+!/tema*/*/src/**
+!/tema*/*/pom.xml
+!/tema*/*/*.properties
+!/tema*/*/src/main/resources/*.properties
+
+# 5. Ignorar residuos de sistema o IDEs dentro de src
+.DS_Store
+Thumbs.db
