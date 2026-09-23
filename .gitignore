@@ -1,6 +1,14 @@
 # Compiled class file
 *.class
 
+.gitatributes/
+.idea/
+.mvn/
+*.md
+*.cmd
+*/*/*/target/
+.txt
+
 # Log file
 *.log
 

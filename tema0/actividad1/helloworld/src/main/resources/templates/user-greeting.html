@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Bienvenida</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="main-card">
+        <header class="header">
+            <div class="icon-hero">&#128075;</div>
+            <h1 class="title" th:text="${message}">¡Bienvenido!</h1>
+            <p class="subtitle">Panel de usuarios registrados en el sistema</p>
+        </header>
+
+        <main class="content">
+            <div class="section-header">
+                <h2>Datos de los Usuarios</h2>
+                <span class="badge" th:text="${users != null ? users.size() + ' usuarios' : '0 usuarios'}">0 usuarios</span>
+            </div>
+
+            <div class="users-grid">
+                <div class="user-card" th:each="user : ${users}">
+                    <div class="avatar" th:text="${user.name != null && !user.name.isEmpty() ? #strings.substring(user.name, 0, 1) : 'U'}">U</div>
+                    <div class="user-info">
+                        <h3 class="user-name" th:text="${user.name}">Nombre</h3>
+                        <p class="user-email">
+                            <span class="icon">&#9993;</span>
+                            <span th:text="${user.email}">correo@example.com</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a th:href="@{/helloworld}" class="btn btn-secondary">&#8592; Ir a Hello World</a>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
