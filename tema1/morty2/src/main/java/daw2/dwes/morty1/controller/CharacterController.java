@@ -1,6 +1,8 @@
 package daw2.dwes.morty1.controller;
 
+import daw2.dwes.morty1.model.Location;
 import daw2.dwes.morty1.service.CharacterService;
+import daw2.dwes.morty1.model.Character;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,6 +28,24 @@ public class CharacterController {
     public String detail(@PathVariable Long id, Model model) {
         model.addAttribute("character", service.findById(id));
         return "characters/detail";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteCharacter(@PathVariable Long id){
+        service.deleteC(id);
+        return "redirect:/characters";
+    }
+
+    @GetMapping("/create")
+    public String createC() {
+        service.nuevoCL();
+        return "redirect:/characters";
+    }
+
+    @GetMapping("/characters")
+    public String listCharacters(Model model) {
+        model.addAttribute("characters", service.getCharactersTallerThan170());
+        return "characters/list";
     }
 }
 

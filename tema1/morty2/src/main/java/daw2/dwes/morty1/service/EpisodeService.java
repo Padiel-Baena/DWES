@@ -18,6 +18,18 @@ public class EpisodeService {
         return repository.findAll();
     }
 
+    public Episode saveE (Episode episode){
+      return  repository.save(episode);
+    }
+
+    public List<Episode> getEpisodesAfter2015() {
+        return repository.findEpisodesAfterYear(2015);
+    }
+
+    public long getTotalEpisodes() {
+        return repository.count();
+    }
+
     public Episode findById(Long id) {
         return repository.findById(id).orElse(null);
     }

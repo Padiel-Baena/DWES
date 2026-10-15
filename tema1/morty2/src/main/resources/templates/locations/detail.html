@@ -30,14 +30,18 @@
             <p><strong>Type:</strong> <span th:text="${location.type}"></span></p>
             <p><strong>Dimension:</strong> <span th:text="${location.dimension}"></span></p>
             <p><strong>Characters:</strong></p>
-            <ul class="list-group" th:if="${location.characters != null}">
-                <li class="list-group-item" th:each="character : ${location.characters}">
-                    <a th:href="@{/characters/{id}(id=${character.getId()})}" th:text="${character.getName()}"></a>
-                    <span class="label label-default" th:text="${character.getSpecies()}"></span>
-                    <span class="label label-info" th:text="${character.getStatus()}"></span>
+
+            <!-- Cambiado de location.characters a location.residents -->
+            <ul class="list-group" th:if="${location.residents != null}">
+                <li class="list-group-item" th:each="character : ${location.residents}">
+                    <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}"></a>
+                    <span class="label label-default" th:text="${character.species}"></span>
+                    <span class="label label-info" th:text="${character.status}"></span>
                 </li>
             </ul>
-            <div th:if="${location.characters == null or #lists.isEmpty(location.characters)}" class="panel-body">
+
+            <!-- Cambiado de location.characters a location.residents -->
+            <div th:if="${location.residents == null or #lists.isEmpty(location.residents)}" class="panel-body">
                 <em>No characters available.</em>
             </div>
         </div>

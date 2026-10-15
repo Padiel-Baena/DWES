@@ -18,6 +18,18 @@ public class LocationService {
         return repository.findAll();
     }
 
+    public  Location updateL(Location location, String nombre) {
+        location.setName(nombre);
+        return repository.save(location);
+    }
+    public Location NSaveL(Location location) {
+         return repository.save(location);
+    }
+
+    public List<Location> getLocationsWithHumans() {
+        return repository.findLocationsWithHumans();
+    }
+
     public Location findById(Long id) {
         return repository.findById(id).orElse(null);
     }

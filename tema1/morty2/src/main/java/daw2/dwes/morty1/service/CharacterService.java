@@ -1,5 +1,6 @@
 package daw2.dwes.morty1.service;
 
+
 import daw2.dwes.morty1.repository.CharacterRepository;
 import daw2.dwes.morty1.model.Character;
 import org.springframework.stereotype.Service;
@@ -17,9 +18,43 @@ public class CharacterService {
         return repository.findAll();
     }
 
-    public Character findById(Long id) {
-        return repository.findById(id).orElse(null);
+    public void deleteC(Long id) {
+        repository.deleteById(id);
     }
-}
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private daw2.dwes.morty1.repository.LocationRepository locationRepository;
+
+
+    public void nuevoCL() {
+
+
+        daw2.dwes.morty1.model.Location nuevaUbicacion = new daw2.dwes.morty1.model.Location();
+        nuevaUbicacion.setName("Planeta Tierra 2.0");
+        nuevaUbicacion.setDimension("Dimensión C-138");
+        locationRepository.save(nuevaUbicacion);
+
+
+        daw2.dwes.morty1.model.Character nuevoPersonaje = new daw2.dwes.morty1.model.Character();
+        nuevoPersonaje.setName("Morty Malvado Clon");
+        nuevoPersonaje.setStatus("Alive");
+        nuevoPersonaje.setSpecies("Human");
+
+
+        nuevoPersonaje.setLocation(nuevaUbicacion);
+
+
+        repository.save(nuevoPersonaje);
+    }
+
+        public List<Character> getCharactersTallerThan170 () {
+            return repository.findTallCharacters(1.70);
+        }
+
+        public Character findById (Long id){
+            return repository.findById(id).orElse(null);
+        }
+
+
+}
 

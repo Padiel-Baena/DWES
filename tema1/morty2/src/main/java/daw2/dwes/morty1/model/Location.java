@@ -29,4 +29,8 @@ public class Location {
 
     @OneToMany(mappedBy = "origin")
     private List<Character> originResidents;
+
+    public void updateL() {
+        
+    }
 }
