@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de película</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<h1 th:text="${miPelicula.titulo}"></h1>
+
+<img th:src="${miPelicula.imagen}"
+     th:alt="${miPelicula.titulo}"
+     width="250">
+
+<p>
+    <strong>Género:</strong>
+    <span th:text="${miPelicula.genero}"></span>
+</p>
+
+<p>
+    <strong>Puntuación:</strong>
+    <span th:text="${miPelicula.puntuacion}"></span>
+</p>
+
+<p>
+    <strong>Fecha de estreno:</strong>
+    <span th:text="${miPelicula.fechaEstreno}"></span>
+</p>
+
+<p>
+    <strong>IMDb:</strong>
+    <a th:href="${miPelicula.url}" target="_blank">Ver película en IMDb</a>
+</p>
+
+<p th:if="${esClasico}">
+    Esta película es un clásico.
+</p>
+
+<p th:unless="${esClasico}">
+    Esta película no es un clásico.
+</p>
+
+<br>
+
+<a th:href="@{/peliculas}">Volver al listado</a>
+<br>
+<a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

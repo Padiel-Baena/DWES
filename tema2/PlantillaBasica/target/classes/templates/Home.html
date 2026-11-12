@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Películas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<h1>Catálogo de películas</h1>
+
+<nav>
+    <ul>
+        <li>
+            <a th:href="@{/pelicula/0}">Ver primera película</a>
+        </li>
+        <li>
+            <a th:href="@{/peliculas}">Ver todas las películas</a>
+        </li>
+        <li>
+            <a th:href="@{/inicializar}">Inicializar películas</a>
+        </li>
+    </ul>
+</nav>
+
+</body>
+</html>

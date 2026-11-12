@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de películas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<h1>Listado de películas</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Título</th>
+        <th>Género</th>
+        <th>Puntuación</th>
+        <th>IMDb</th>
+        <th>Portada</th>
+        <th>Fecha de estreno</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="pelicula, iterStat : ${Peliculas}">
+        <td>
+            <a th:href="@{/pelicula/{posicion}(posicion=${iterStat.index})}"
+               th:text="${pelicula.titulo}"></a>
+        </td>
+
+        <td th:text="${pelicula.genero}"></td>
+
+        <td th:text="${pelicula.puntuacion}"></td>
+
+        <td>
+            <a th:href="${pelicula.url}" target="_blank">Ver en IMDb</a>
+        </td>
+
+        <td>
+            <img th:src="${pelicula.imagen}"
+                 th:alt="${pelicula.titulo}"
+                 width="100">
+        </td>
+
+        <td th:text="${pelicula.fechaEstreno}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>
