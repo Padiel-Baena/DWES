@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear personaje</title>
+</head>
+<body>
+
+<h1>Crear personaje</h1>
+
+<form th:action="@{/characters/Create}" th:object="${character}" method="POST">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{name}" required>
+
+    <br><br>
+
+    <label>Estado:</label>
+    <select th:field="*{status}">
+        <option value="">Selecciona un estado</option>
+        <option value="Alive">Vivo</option>
+        <option value="Dead">Muerto</option>
+        <option value="unknown">Desconocido</option>
+    </select>
+
+    <br><br>
+
+    <label>Especie:</label>
+    <input type="text" th:field="*{species}">
+
+    <br><br>
+
+    <label>Tipo:</label>
+    <input type="text" th:field="*{type}">
+
+    <br><br>
+
+    <label>Género:</label>
+    <select th:field="*{gender}">
+        <option value="">Selecciona un género</option>
+        <option value="Male">Masculino</option>
+        <option value="Female">Femenino</option>
+        <option value="Genderless">Sin género</option>
+        <option value="unknown">Desconocido</option>
+    </select>
+
+    <br><br>
+
+    <label>Imagen (URL):</label>
+    <input type="text" th:field="*{image}">
+
+    <br><br>
+
+    <label>Peso:</label>
+    <input type="number" th:field="*{weight}" step="0.01">
+
+    <br><br>
+
+    <label>Altura:</label>
+    <input type="number" th:field="*{height}" step="0.01">
+
+    <br><br>
+
+    <button type="submit">Crear personaje</button>
+    <button type="reset">Limpiar formulario</button>
+
+</form>
+
+</body>
+</html>
