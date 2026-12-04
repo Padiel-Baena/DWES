@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de personaje</title>
+</head>
+<body>
+
+<h1 th:text="${characterDTO.id == null} ? 'Crear personaje' : 'Editar personaje'"></h1>
+
+<form th:action="${characterDTO.id == null} ? @{/characters/Create} : @{/characters/edit/{id}(id=${characterDTO.id})}"
+      th:object="${characterDTO}"
+      method="POST">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{name}">
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+    <br><br>
+
+    <label>Estado:</label>
+    <select th:field="*{status}">
+        <option value="">Selecciona un estado</option>
+        <option value="Alive">Vivo</option>
+        <option value="Dead">Muerto</option>
+        <option value="unknown">Desconocido</option>
+    </select>
+    <p th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p>
+
+    <br><br>
+
+    <label>Especie:</label>
+    <input type="text" th:field="*{species}">
+    <p th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></p>
+
+    <br><br>
+
+    <label>Tipo:</label>
+    <input type="text" th:field="*{type}">
+    <p th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+
+    <br><br>
+
+    <label>Género:</label>
+    <select th:field="*{gender}">
+        <option value="">Selecciona un género</option>
+        <option value="Male">Masculino</option>
+        <option value="Female">Femenino</option>
+        <option value="Genderless">Sin género</option>
+        <option value="unknown">Desconocido</option>
+    </select>
+    <p th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></p>
+
+    <br><br>
+
+    <label>Peso:</label>
+    <input type="number" th:field="*{weight}" step="0.01">
+    <p th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></p>
+
+    <br><br>
+
+    <label>Altura:</label>
+    <input type="number" th:field="*{height}" step="0.01">
+    <p th:if="${#fields.hasErrors('height')}" th:errors="*{height}"></p>
+
+    <br><br>
+
+    <label>Localización:</label>
+    <select th:field="*{locationId}">
+        <option value="">Selecciona una localización</option>
+        <option th:each="location : ${locations}"
+                th:value="${location.id}"
+                th:text="${location.name}">
+        </option>
+    </select>
+    <p th:if="${#fields.hasErrors('locationId')}" th:errors="*{locationId}"></p>
+
+    <br><br>
+
+    <label>Episodios:</label>
+    <select th:field="*{episodeIds}" multiple>
+        <option th:each="episode : ${episodes}"
+                th:value="${episode.id}"
+                th:text="${episode.name}">
+        </option>
+    </select>
+    <p th:if="${#fields.hasErrors('episodeIds')}" th:errors="*{episodeIds}"></p>
+
+    <br><br>
+
+    <button type="submit"
+            th:text="${characterDTO.id == null} ? 'Crear personaje' : 'Guardar cambios'">
+    </button>
+
+    <button type="reset">Limpiar formulario</button>
+
+    <a th:href="@{/characters}">Volver</a>
+
+</form>
+
+</body>
+</html>

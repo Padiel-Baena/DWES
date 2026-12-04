@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de localización</title>
+</head>
+<body>
+
+<h1 th:text="${locationDTO.id == null} ? 'Crear localización' : 'Editar localización'"></h1>
+
+<form th:action="${locationDTO.id == null} ? @{/locations/Create} : @{/locations/edit/{id}(id=${locationDTO.id})}"
+      th:object="${locationDTO}"
+      method="POST">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{name}">
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+    <br><br>
+
+    <label>Tipo:</label>
+    <input type="text" th:field="*{type}">
+    <p th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+
+    <br><br>
+
+    <label>Dimensión:</label>
+    <input type="text" th:field="*{dimension}">
+    <p th:if="${#fields.hasErrors('dimension')}" th:errors="*{dimension}"></p>
+
+    <br><br>
+
+    <label>Personajes residentes:</label>
+    <select th:field="*{residentIds}" multiple>
+        <option th:each="character : ${characters}"
+                th:value="${character.id}"
+                th:text="${character.name}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Personajes cuyo origen es esta localización:</label>
+    <select th:field="*{originResidentIds}" multiple>
+        <option th:each="character : ${characters}"
+                th:value="${character.id}"
+                th:text="${character.name}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit"
+            th:text="${locationDTO.id == null} ? 'Crear localización' : 'Guardar cambios'">
+    </button>
+
+    <button type="reset">Limpiar formulario</button>
+
+    <a th:href="@{/locations}">Volver</a>
+
+</form>
+
+</body>
+</html>

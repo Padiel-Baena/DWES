@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Total Episodios</title>
+
+
+</head>
+<body>
+<div th:insert="~{menu :: copy}"></div>
+<h1>Número total de episodios</h1>
+<p>El total de episodios emitidos es: <span th.text="${totalEpisodes}"></span></p>
+</body>
+</html>

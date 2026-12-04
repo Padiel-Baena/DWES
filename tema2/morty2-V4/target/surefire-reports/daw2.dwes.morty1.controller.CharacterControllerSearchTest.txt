@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: daw2.dwes.morty1.controller.CharacterControllerSearchTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.593 s -- in daw2.dwes.morty1.controller.CharacterControllerSearchTest
